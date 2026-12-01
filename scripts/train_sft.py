@@ -7,7 +7,13 @@
 """
 import argparse
 
+import sys
+from pathlib import Path
+
 import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from music_flamingo.paths import default_device  # noqa: E402
 
 from music_flamingo import PRESETS, ByteTokenizer, HFTokenizer, MusicFlamingoForConditionalGeneration, MusicFlamingoProcessor
 from music_flamingo.data import ConversationDataset
@@ -40,7 +46,7 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-5)
     ap.add_argument("--batch-size", type=int, default=1)
     ap.add_argument("--grad-accum", type=int, default=8)
-    ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--device", default=default_device())
     args = ap.parse_args()
     model, proc = build(args)
     ds = ConversationDataset.from_jsonl(args.data, think=args.think)

@@ -5,7 +5,13 @@
 """
 import argparse
 
+import sys
+from pathlib import Path
+
 import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from music_flamingo.paths import default_device  # noqa: E402
 
 from music_flamingo import ByteTokenizer, HFTokenizer, MusicFlamingoProcessor
 from music_flamingo.data import read_jsonl
@@ -23,7 +29,7 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-6)
     ap.add_argument("--beta", type=float, default=0.04)
     ap.add_argument("--max-new-tokens", type=int, default=1024)
-    ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--device", default=default_device())
     args = ap.parse_args()
     model = from_pretrained(args.init, dtype=torch.float32 if args.device == "cpu" else torch.bfloat16,
                             device=args.device)

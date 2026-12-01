@@ -8,10 +8,16 @@
 """
 import argparse
 
+import sys
+from pathlib import Path
+
 import torch
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from music_flamingo.paths import default_device  # noqa: E402
+
 from music_flamingo import HFTokenizer, MusicFlamingoProcessor
-from music_flamingo.weights import from_pretrained
+from music_flamingo.weights import download, from_pretrained
 
 
 def main():
@@ -24,14 +30,12 @@ def main():
     ap.add_argument("--max-new-tokens", type=int, default=1024)
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--top-p", type=float, default=0.9)
-    ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--device", default=default_device())
     args = ap.parse_args()
 
-    dtype = torch.bfloat16 if args.device == "cuda" else torch.float32
+    dtype = torch.float32 if args.device == "cpu" else torch.bfloat16
     model = from_pretrained(args.model, dtype=dtype, device=args.device)
-    from pathlib import Path
-    tok_path = args.model if Path(args.model).exists() else __import__("huggingface_hub").snapshot_download(
-        args.model, allow_patterns=["tokenizer.json"])
+    tok_path = args.model if Path(args.model).exists() else download(args.model, tokenizer_only=True)
     proc = MusicFlamingoProcessor(HFTokenizer(tok_path), model.config)
 
     conv = [{"role": "user", "content": [{"type": "text", "text": args.prompt}, {"type": "audio", "audio": args.audio}]}]

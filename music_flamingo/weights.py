@@ -32,6 +32,16 @@ def load_state_dict_into(model: torch.nn.Module, state: dict, strict: bool = Tru
         raise RuntimeError(f"Claves faltantes: {missing[:10]}... inesperadas: {unexpected[:10]}...")
 
 
+def download(repo_id: str, tokenizer_only: bool = False) -> str:
+    """Descarga un repo del Hub a la caché de ``MF_HOME`` (p. ej. el disco Lexar) y devuelve la carpeta."""
+    from huggingface_hub import snapshot_download
+
+    from .paths import hf_cache_dir
+
+    patterns = ["tokenizer*.json"] if tokenizer_only else ["*.json", "*.safetensors", "*.jinja", "*.txt"]
+    return snapshot_download(repo_id, allow_patterns=patterns, cache_dir=str(hf_cache_dir()))
+
+
 def from_pretrained(
     path_or_repo: str, dtype: torch.dtype = torch.bfloat16, device: str | torch.device = "cpu"
 ) -> MusicFlamingoForConditionalGeneration:
@@ -40,9 +50,7 @@ def from_pretrained(
 
     path = Path(path_or_repo)
     if not path.exists():
-        from huggingface_hub import snapshot_download
-
-        path = Path(snapshot_download(path_or_repo, allow_patterns=["*.json", "*.safetensors", "*.jinja", "*.txt"]))
+        path = Path(download(path_or_repo))
 
     if (path / "music_flamingo_config.json").exists():
         cfg = MusicFlamingoConfig.load(path / "music_flamingo_config.json")

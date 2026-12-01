@@ -3,3 +3,11 @@ __pycache__/
 .pytest_cache/
 ckpt/
 *.safetensors
+.venv/
+mf_env.sh
+mf_env.ps1
+hf_cache/
+pip_cache/
+torch_cache/
+checkpoints/
+._*

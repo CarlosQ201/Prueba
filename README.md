@@ -111,6 +111,38 @@ ejemplos = build_mf_skills_example("cancion.mp3", wav, captions_por_segmento, ll
 
 `llm` es cualquier función `str -> str` (modelo local o API). Requiere `librosa` para los metadatos MIR.
 
+## Ejecutar desde el disco externo (Lexar)
+
+Todo puede vivir en la unidad: entorno Python, caché de pip, pesos (~16.5 GB) y checkpoints.
+La variable `MF_HOME` indica dónde guardarlo (por defecto, la carpeta del repo).
+
+```bash
+# macOS / Linux: copia o clona el repo en la unidad y entra en él
+cd /Volumes/Lexar/Prueba              # Linux: /media/$USER/Lexar/Prueba
+bash scripts/lexar_setup.sh --download
+source mf_env.sh                      # en cada terminal nueva
+python scripts/infer.py --audio cancion.mp3
+```
+
+```powershell
+# Windows (la unidad es p. ej. E:)
+cd E:\Prueba
+powershell -ExecutionPolicy Bypass -File scripts\lexar_setup.ps1 -Download
+. .\mf_env.ps1
+python scripts\infer.py --audio cancion.mp3
+```
+
+* El dispositivo se elige solo: GPU NVIDIA (`cuda`), Mac con Apple Silicon (`mps`) o CPU.
+* El modelo completo necesita unos 17 GB de memoria (GPU o, en Mac, memoria unificada); en CPU es muy lento.
+* Formato de la unidad: exFAT sirve para Mac y Windows (el script crea el entorno con `--copies`
+  porque exFAT no admite enlaces simbólicos); si solo usas Mac, APFS es más rápido.
+* Usa un puerto USB 3.x/USB-C: cargar 16 GB desde la unidad tarda menos de un minuto a ~500 MB/s.
+
+### Pendiente
+
+- [ ] Probar `lexar_setup.sh` / `lexar_setup.ps1` en el Lexar real (aún no se ha ejecutado en la unidad).
+- [ ] Inferencia con los pesos oficiales desde el Lexar y medir el tiempo de carga.
+
 ## Notas y límites
 
 * Los pesos y datasets oficiales (MF-Skills, MF-Think) están bajo licencias **no comerciales** de NVIDIA;
