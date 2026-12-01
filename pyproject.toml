@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "music-flamingo-replica"
+version = "0.1.0"
+description = "Réplica open-source de Music Flamingo (NVIDIA): un modelo de audio-lenguaje que escucha y razona sobre música"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.2", "numpy", "safetensors", "tokenizers", "huggingface_hub"]
+
+[project.optional-dependencies]
+audio = ["soundfile", "scipy", "librosa"]
+test = ["pytest", "transformers>=5.0"]
+
+[tool.setuptools]
+packages = ["music_flamingo"]

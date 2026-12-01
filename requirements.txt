@@ -1,0 +1,11 @@
+torch>=2.2
+numpy
+safetensors
+tokenizers
+huggingface_hub
+# opcionales
+soundfile        # carga de audio si no hay ffmpeg
+scipy            # remuestreo de alta calidad
+librosa          # pipeline de metadatos MIR (data_pipeline.py)
+pytest
+transformers>=5.0  # solo para las pruebas de paridad con la implementación oficial

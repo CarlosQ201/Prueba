@@ -1,0 +1,4 @@
+{"audio": "audio/cancion_1.mp3", "question": "What's the key of this song?", "answer": "D major"}
+{"audio": "audio/cancion_2.mp3", "question": "Which instrument plays the main riff? (A) Banjo (B) Electric guitar (C) Synth bass (D) Violin", "answer": "(B) Electric guitar"}
+{"audio": "audio/cancion_1.mp3", "question": "Describe this track in full detail.", "caption": "This upbeat 1980s pop-rock track in B minor rides a danceable 4/4 beat around 120 BPM...", "metadata": {"Genre": "pop-rock", "BPM": 120, "Key": "B minor", "Meter": "4/4", "Instruments": "electric guitar, synthesizer, drums"}}
+{"audio": "audio/cancion_2.mp3", "question": "What is the tempo of this song?", "think": "The kick lands on every beat and the hi-hat subdivides in eighths; counting beats over ten seconds gives about 14.5, i.e. roughly 87 BPM...", "answer": "87 BPM"}
